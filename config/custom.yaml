@@ -1,7 +1,7 @@
 zotero:
   user_id: ${oc.env:ZOTERO_ID}
   api_key: ${oc.env:ZOTERO_KEY}
-  include_path: null # Or set a list of glob patterns, e.g. ["2026/survey/**","2026/reading-group/**"]
+  include_path: null
 
 email:
   sender: ${oc.env:SENDER}
@@ -19,8 +19,15 @@ llm:
 
 source:
   arxiv:
-    category: ["cs.AI","cs.CV","cs.LG","cs.CL"]
+    category: ["cs.AI", "cs.CV", "cs.LG", "cs.CL"]
+  biorxiv:
+    category: ["bioinformatics", "genomics", "systems biology", "bioengineering", "neuroscience", "immunology", "genetics"]
+  medrxiv:
+    category: ["health informatics", "genetic and genomic medicine", "neurology", "infectious diseases", "epidemiology", "oncology", "cardiovascular medicine"]
 
 executor:
-  debug: ${oc.env:DEBUG,null}
-  source: ['arxiv']
+  debug: false
+  send_empty: false
+  max_paper_num: 100
+  source: ['arxiv', 'biorxiv', 'medrxiv']
+  reranker: local
